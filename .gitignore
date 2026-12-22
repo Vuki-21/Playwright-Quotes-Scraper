@@ -1,0 +1,12 @@
+Python cache
+pycache/
+*.py[cod]
+
+Virtual environment
+venv/
+.venv/
+env/
+
+IDE
+.idea/
+.vscode/
