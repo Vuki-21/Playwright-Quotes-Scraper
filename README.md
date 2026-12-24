@@ -9,13 +9,14 @@ This repository contains two scraper versions, demonstrating the progression fro
 ```text
 Playwright-Quotes-Scraper/
 │
-├── basic-scraper/
-│   ├── main.py
+├── advanced-scraper/
+│   ├── playwright_advancedScraper.py
 │   └── quotes.json
 │
-├── advanced-scraper/
-│   ├── main.py
+├── basic-scraper/
+│   ├── playwright_basicScraper.py
 │   └── quotes.json
+│
 │
 ├── README.md
 └── .gitignore
