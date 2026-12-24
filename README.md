@@ -1,22 +1,57 @@
-# Quotes Scraper
+# Playwright Quotes Scraper
 
-A Python web scraping project built with **Playwright** that collects quotes and author information from [Quotes to Scrape](https://quotes.toscrape.com/).
+A Python web scraping project built with **Playwright** that extracts quotes, authors, tags, and additional author information from [Quotes to Scrape](https://quotes.toscrape.com/).
 
-## Features
+This repository contains two scraper versions, demonstrating the progression from basic web scraping to more advanced browser automation and data extraction from multiple related pages.
 
-- Scrapes quotes from multiple pages.
+## Project Structure
+
+```text
+Playwright-Quotes-Scraper/
+│
+├── basic-scraper/
+│   ├── main.py
+│   └── quotes.json
+│
+├── advanced-scraper/
+│   ├── main.py
+│   └── quotes.json
+│
+├── README.md
+└── .gitignore
+```
+
+## Scraper Versions
+
+### 1. Basic Scraper
+
+Extracts quotes and related information from all available pages.
+
+**Features:**
+- Scrapes all available pages using pagination.
 - Extracts quote text and author names.
-- Collects all tags associated with each quote.
+- Collects all associated tags.
 - Extracts author profile links.
-- Automatically navigates through pagination.
-- Saves collected data into a structured JSON file.
+- Saves collected data into a JSON file.
+
+### 2. Advanced Scraper
+
+Extends the basic scraper by visiting individual author profile pages and extracting additional information.
+
+**Features:**
+- All features from the Basic Scraper.
+- Navigates to individual author profile pages.
+- Extracts author names.
+- Collects birth dates and birth locations.
+- Extracts author biographies.
+- Connects author details with their corresponding quotes.
 
 ## Technologies Used
 
-- Python
-- Playwright
-- JSON
-- `urllib.parse` (`urljoin`)
+- **Python** – Main programming language.
+- **Playwright** – Browser automation and web scraping.
+- **JSON** – Structured data storage.
+- **urllib.parse** – URL handling using `urljoin()`.
 
 ## Installation
 
@@ -26,10 +61,10 @@ A Python web scraping project built with **Playwright** that collects quotes and
 git clone YOUR_REPOSITORY_URL
 ```
 
-2. Navigate to the project directory:
+2. Navigate to the repository:
 
 ```bash
-cd YOUR_REPOSITORY_NAME
+cd Playwright-Quotes-Scraper
 ```
 
 3. Install Playwright:
@@ -38,7 +73,7 @@ cd YOUR_REPOSITORY_NAME
 pip install playwright
 ```
 
-4. Install the browser:
+4. Install Chromium:
 
 ```bash
 playwright install chromium
@@ -46,50 +81,53 @@ playwright install chromium
 
 ## Usage
 
-Run the Python script:
+Choose the scraper version you want to run.
+
+**Basic Scraper:**
 
 ```bash
+cd basic-scraper
 python main.py
 ```
 
-The scraper will automatically visit all available quote pages, collect the data, and save the results in `quotes.json`.
+**Advanced Scraper:**
+
+```bash
+cd advanced-scraper
+python main.py
+```
+
+Each scraper automatically navigates through the website, collects the available information, and saves the results in its own `quotes.json` file.
 
 ## Output
 
-The collected data is stored in JSON format.
+Both versions store the collected data as JSON.
 
-Each quote contains:
+The Basic Scraper stores:
+- Quote text
+- Author name
+- Tags
+- Author profile URL
 
-- `quote` – the quote text.
-- `author` – the author's name.
-- `tags` – a list of associated tags.
-- `author_link` – the author's profile URL.
+The Advanced Scraper additionally stores:
+- Author birth date
+- Author birth location
+- Author biography
 
-Example:
+## Learning Objectives
 
-```json
-{
-    "quote": "Example quote...",
-    "author": "Albert Einstein",
-    "tags": [
-        "inspirational",
-        "life"
-    ],
-    "author_link": "https://quotes.toscrape.com/author/Albert-Einstein"
-}
-```
+This project was developed as a practical exercise in Python web scraping and browser automation, focusing on:
 
-## What I Practiced
-
-Through this project, I practiced:
-
-- Browser automation with Playwright.
-- Working with CSS selectors and nested locators.
+- Browser navigation and interaction.
+- CSS selectors and nested locators.
 - Extracting text and HTML attributes.
-- Handling pagination with loops.
-- Collecting and structuring data using Python lists and dictionaries.
-- Exporting data to JSON with UTF-8 encoding.
+- Handling pagination.
+- Navigating between related web pages.
+- Collecting and organizing structured data.
+- Working with JSON files.
 
-## Website
+## Data Source
 
-Data is collected from [Quotes to Scrape](https://quotes.toscrape.com/), a website designed for web scraping practice.
+[Quotes to Scrape](https://quotes.toscrape.com/)
+
+This website is used for educational web scraping practice.
