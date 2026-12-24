@@ -59,7 +59,7 @@ Extends the basic scraper by visiting individual author profile pages and extrac
 1. Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Vuki-21/Playwright-Quotes-Scraper
 ```
 
 2. Navigate to the repository:
