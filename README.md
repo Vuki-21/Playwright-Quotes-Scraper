@@ -2,7 +2,7 @@
 
 A Python web scraping project built with **Playwright** that extracts quotes, authors, tags, and additional author information from [Quotes to Scrape](https://quotes.toscrape.com/).
 
-This repository contains two scraper versions, demonstrating the progression from basic web scraping to more advanced browser automation and data extraction from multiple related pages.
+This repository contains three scraper versions, demonstrating the progression from basic web scraping to advanced browser automation, data extraction, caching, and code organization using functions.
 
 ## Project Structure
 
@@ -13,10 +13,13 @@ Playwright-Quotes-Scraper/
 │   ├── playwright_advancedScraper.py
 │   └── quotes.json
 │
+├── advanced-scraper-functions/
+│   ├── playwright_advancedScraperFunc.py
+│   └── quotes.json
+│
 ├── basic-scraper/
 │   ├── playwright_basicScraper.py
 │   └── quotes.json
-│
 │
 ├── README.md
 └── .gitignore
@@ -46,6 +49,20 @@ Extends the basic scraper by visiting individual author profile pages and extrac
 - Collects birth dates and birth locations.
 - Extracts author biographies.
 - Connects author details with their corresponding quotes.
+- Uses caching to avoid repeatedly visiting the same author profiles.
+
+### 3. Advanced Scraper with Functions
+
+An improved version of the Advanced Scraper, focusing on code organization and reusability.
+
+**Features:**
+- All features from the Advanced Scraper.
+- Organizes scraping logic into separate functions.
+- Uses `get_quote_info()` to extract quote information.
+- Uses `get_author_details()` to collect author profile information.
+- Separates individual tasks into reusable functions.
+- Maintains author data caching to avoid unnecessary page visits.
+- Produces the same structured JSON output as the previous Advanced Scraper.
 
 ## Technologies Used
 
@@ -88,13 +105,20 @@ Choose the scraper version you want to run.
 
 ```bash
 cd basic-scraper
-python main.py
+python playwright_basicScraper.py
 ```
 
 **Advanced Scraper:**
 
 ```bash
 cd advanced-scraper
+python playwright_advancedScraper.py
+```
+
+**Advanced Scraper with Functions:**
+
+```bash
+cd advanced-scraper-functions
 python main.py
 ```
 
@@ -102,7 +126,7 @@ Each scraper automatically navigates through the website, collects the available
 
 ## Output
 
-Both versions store the collected data as JSON.
+All three versions store the collected data as JSON.
 
 The Basic Scraper stores:
 - Quote text
@@ -110,7 +134,7 @@ The Basic Scraper stores:
 - Tags
 - Author profile URL
 
-The Advanced Scraper additionally stores:
+Both Advanced Scrapers additionally store:
 - Author birth date
 - Author birth location
 - Author biography
@@ -126,6 +150,8 @@ This project was developed as a practical exercise in Python web scraping and br
 - Navigating between related web pages.
 - Collecting and organizing structured data.
 - Working with JSON files.
+- Using functions to organize and reuse code.
+- Implementing caching to avoid redundant requests and page visits.
 
 ## Data Source
 
